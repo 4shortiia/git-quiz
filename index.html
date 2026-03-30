@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GitHub Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ══ INTRO SCREEN ══ -->
+<section id="intro" class="screen active">
+  <div class="logo-area">
+    <svg class="octocat" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+      <path d="M50 20C34 20 21 33 21 49c0 13 8 24 20 28 1.5.3 2-.6 2-1.4v-5c-8 1.8-10-4-10-4-1.4-3.4-3.4-4.4-3.4-4.4-2.7-1.8.2-1.8.2-1.8 3 .2 4.6 3 4.6 3 2.7 4.6 7 3.3 8.8 2.5.3-2 1-3.3 1.8-4-6.7-.8-13.7-3.3-13.7-14.8 0-3.3 1.2-6 3-8-.3-.8-1.3-4 .3-8.3 0 0 2.5-.8 8 3 2.3-.6 4.8-1 7.3-1 2.5 0 5 .4 7.3 1 5.5-3.8 8-3 8-3 1.6 4.3.6 7.5.3 8.3 1.8 2 3 4.7 3 8 0 11.5-7 14-13.7 14.8 1 .9 2 2.8 2 5.7v8.4c0 .8.5 1.7 2 1.4 12-4 20-15 20-28 0-16-13-29-29-29z" fill="#58a6ff"/>
+    </svg>
+    <h1>git <span>quiz</span></h1>
+  </div>
+
+  <p class="tagline">Test your knowledge of Git & GitHub.<br/>Branches, commits, PRs, and more.</p>
+
+  <div class="stats-bar">
+    <div class="stat"><strong id="total-q">20</strong>Questions</div>
+    <div class="stat"><strong>20s</strong>Per Question</div>
+    <div class="stat"><strong>3</strong>Difficulties</div>
+  </div>
+
+  <div>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px;">Filter difficulty</p>
+    <div class="diff-group">
+      <button class="diff-btn active" data-diff="all">All</button>
+      <button class="diff-btn" data-diff="easy">Easy</button>
+      <button class="diff-btn" data-diff="medium">Medium</button>
+      <button class="diff-btn" data-diff="hard">Hard</button>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="start-btn">Start Quiz →</button>
+</section>
+
+<!-- ══ QUIZ SCREEN ══ -->
+<section id="quiz" class="screen">
+  <div class="quiz-header">
+    <span class="q-counter">Question <span id="q-num">1</span> / <span id="q-total">20</span></span>
+    <span class="score-badge">⭐ <span id="live-score">0</span></span>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <div class="timer-row">
+    <span class="timer-label" id="timer-txt">15s</span>
+    <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+  </div>
+
+  <div class="q-card">
+    <span class="diff-badge" id="diff-badge">easy</span>
+    <p class="q-text" id="q-text"></p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="next-wrap">
+    <button class="btn btn-primary" id="next-btn" style="display:none">Next →</button>
+  </div>
+</section>
+
+<!-- ══ RESULTS SCREEN ══ -->
+<section id="results" class="screen">
+  <h2 class="result-title" id="result-title">Quiz Complete!</h2>
+
+  <div class="result-ring">
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <circle class="ring-bg" cx="65" cy="65" r="54"/>
+      <circle class="ring-fill" id="ring-fill" cx="65" cy="65" r="54"/>
+    </svg>
+    <div class="ring-label">
+      <span class="ring-pct" id="ring-pct">0%</span>
+      <span class="ring-sub">score</span>
+    </div>
+  </div>
+
+  <p class="result-msg" id="result-msg"></p>
+
+  <div class="breakdown">
+    <div class="bd-item green"><strong id="bd-correct">0</strong>Correct</div>
+    <div class="bd-item red"><strong id="bd-wrong">0</strong>Wrong</div>
+    <div class="bd-item blue"><strong id="bd-skipped">0</strong>Skipped</div>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn btn-primary" id="retry-btn">Try Again</button>
+    <button class="btn btn-ghost" id="home-btn">← Home</button>
+  </div>
+</section>
+
+<script src="questions.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
